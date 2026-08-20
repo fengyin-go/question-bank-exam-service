@@ -77,4 +77,9 @@ type Store interface {
 	DeleteExamAnswer(id string) error
 	ListExamAnswersByExam(examID string) []*model.ExamAnswer
 	CountCorrectAnswersByExam(examID string) int
+	AcquireBatchResource() error
+	ReleaseBatchResource()
+	ExecuteBatchTransaction(operation func(record func(string)) error) error
+	RecordBatchAudit(status string)
+	BatchState() (records int, audit string, open int)
 }
