@@ -77,4 +77,7 @@ type Store interface {
 	DeleteExamAnswer(id string) error
 	ListExamAnswersByExam(examID string) []*model.ExamAnswer
 	CountCorrectAnswersByExam(examID string) int
+	SetReportScores(scores []int)
+	ReportScoreSnapshot() *model.ScoreSnapshot
+	UpdateReportScore(index, value int)
 }
