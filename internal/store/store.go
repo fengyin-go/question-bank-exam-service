@@ -2,6 +2,7 @@
 package store
 
 import (
+	"context"
 	"errors"
 
 	"exam/internal/model"
@@ -77,4 +78,6 @@ type Store interface {
 	DeleteExamAnswer(id string) error
 	ListExamAnswersByExam(examID string) []*model.ExamAnswer
 	CountCorrectAnswersByExam(examID string) int
+	RememberGradingContext(examID string, ctx context.Context)
+	GradingContext(examID string, fallback context.Context) context.Context
 }
