@@ -77,4 +77,7 @@ type Store interface {
 	DeleteExamAnswer(id string) error
 	ListExamAnswersByExam(examID string) []*model.ExamAnswer
 	CountCorrectAnswersByExam(examID string) int
+
+	SavePaperPackage(pkg *model.PaperPackage) error
+	GetPaperPackage(paperID string) (*model.PaperPackage, error)
 }

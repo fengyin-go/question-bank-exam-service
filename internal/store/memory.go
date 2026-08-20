@@ -16,6 +16,7 @@ type MemoryStore struct {
 	scores     map[string]*model.Score
 	examPapers map[string]*model.ExamPaper
 	examAnswer map[string]*model.ExamAnswer
+	packages   map[string]*model.PaperPackage
 }
 
 func NewMemoryStore() *MemoryStore {
@@ -28,6 +29,7 @@ func NewMemoryStore() *MemoryStore {
 		scores:     make(map[string]*model.Score),
 		examPapers: make(map[string]*model.ExamPaper),
 		examAnswer: make(map[string]*model.ExamAnswer),
+		packages:   make(map[string]*model.PaperPackage),
 	}
 }
 
