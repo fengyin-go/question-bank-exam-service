@@ -3,19 +3,21 @@ package store
 import (
 	"sync"
 
+	"exam/internal/config"
 	"exam/internal/model"
 )
 
 type MemoryStore struct {
-	mu         sync.RWMutex
-	users      map[string]*model.User
-	banks      map[string]*model.Bank
-	questions  map[string]*model.Question
-	papers     map[string]*model.Paper
-	exams      map[string]*model.Exam
-	scores     map[string]*model.Score
-	examPapers map[string]*model.ExamPaper
-	examAnswer map[string]*model.ExamAnswer
+	mu              sync.RWMutex
+	users           map[string]*model.User
+	banks           map[string]*model.Bank
+	questions       map[string]*model.Question
+	papers          map[string]*model.Paper
+	exams           map[string]*model.Exam
+	scores          map[string]*model.Score
+	examPapers      map[string]*model.ExamPaper
+	examAnswer      map[string]*model.ExamAnswer
+	proctorSettings *config.ProctorSettings
 }
 
 func NewMemoryStore() *MemoryStore {

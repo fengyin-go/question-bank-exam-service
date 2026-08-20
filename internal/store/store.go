@@ -4,6 +4,7 @@ package store
 import (
 	"errors"
 
+	"exam/internal/config"
 	"exam/internal/model"
 )
 
@@ -77,4 +78,6 @@ type Store interface {
 	DeleteExamAnswer(id string) error
 	ListExamAnswersByExam(examID string) []*model.ExamAnswer
 	CountCorrectAnswersByExam(examID string) int
+	SaveProctorSettings(settings *config.ProctorSettings)
+	GetProctorSettings() (*config.ProctorSettings, error)
 }
