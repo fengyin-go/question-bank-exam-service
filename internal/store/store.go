@@ -77,4 +77,9 @@ type Store interface {
 	DeleteExamAnswer(id string) error
 	ListExamAnswersByExam(examID string) []*model.ExamAnswer
 	CountCorrectAnswersByExam(examID string) int
+
+	AcquireRequestScope() *model.RequestScope
+	ReleaseRequestScope(scope *model.RequestScope)
+	AppendAuditEntry(entry model.AuditEntry)
+	LastAuditEntry() (model.AuditEntry, error)
 }
