@@ -80,4 +80,7 @@ type Store interface {
 	CountCorrectAnswersByExam(examID string) int
 	RememberGradingContext(examID string, ctx context.Context)
 	GradingContext(examID string, fallback context.Context) context.Context
+	// ForgetGradingContext 清除某考试登记的判分 context，仅在 ctx 仍是当前登记项时清除，
+	// 避免并发判分时互相误删对方的 context。
+	ForgetGradingContext(examID string, ctx context.Context)
 }
