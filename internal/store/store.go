@@ -77,4 +77,9 @@ type Store interface {
 	DeleteExamAnswer(id string) error
 	ListExamAnswersByExam(examID string) []*model.ExamAnswer
 	CountCorrectAnswersByExam(examID string) int
+
+	SaveDeliveryAttempt(attempt *model.DeliveryAttempt) error
+	GetDeliveryAttempt(examID string) (*model.DeliveryAttempt, error)
+	RecordDelivery(key string) bool
+	DeliveryCount() int
 }
