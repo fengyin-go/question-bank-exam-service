@@ -5,7 +5,8 @@ import "exam/internal/config"
 func (s *MemoryStore) SaveProctorSettings(settings *config.ProctorSettings) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	s.proctorSettings = settings
+	// 存储深拷贝，避免外部引用后续修改串改存储值。
+	s.proctorSettings = settings.Clone()
 }
 
 func (s *MemoryStore) GetProctorSettings() (*config.ProctorSettings, error) {
@@ -14,5 +15,6 @@ func (s *MemoryStore) GetProctorSettings() (*config.ProctorSettings, error) {
 	if s.proctorSettings == nil {
 		return nil, ErrNotFound
 	}
-	return s.proctorSettings, nil
+	// 返回深拷贝，避免调用方修改返回值时串改存储值。
+	return s.proctorSettings.Clone(), nil
 }

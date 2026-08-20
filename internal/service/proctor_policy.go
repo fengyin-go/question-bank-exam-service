@@ -17,8 +17,9 @@ func (s *Service) ProctorSettings() (*config.ProctorSettings, error) {
 
 func (s *Service) ValidateProctor(enabled bool, candidate string) error {
 	validator := model.NewProctorValidator(enabled)
-	if validator != nil {
-		return validator.Validate(candidate)
+	if validator == nil {
+		// 监考校验不可用时明确拒绝，不得放行。
+		return model.NewValidationError("proctor", "监考校验不可用，已拒绝放行")
 	}
-	return nil
+	return validator.Validate(candidate)
 }
