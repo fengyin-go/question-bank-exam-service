@@ -77,4 +77,7 @@ type Store interface {
 	DeleteExamAnswer(id string) error
 	ListExamAnswersByExam(examID string) []*model.ExamAnswer
 	CountCorrectAnswersByExam(examID string) int
+	ExecuteScoreTransaction(examID string, operation func() error) error
+	ScoreWriteCount() int
+	ScoreTransactionAttempts() int
 }
